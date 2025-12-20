@@ -15,6 +15,7 @@ def descargar_audios_canal(url_canal):
         'ignoreerrors': True,
         'quiet': False,
         'cookiefile': 'cookies.txt',
+        'download_archive': 'descargados.txt',
     }
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -24,5 +25,16 @@ def descargar_audios_canal(url_canal):
 
 
 if __name__ == '__main__':
-    canal_url = "https://www.youtube.com/watch?v=RWF1sC7nw94&list=PL0SN2nrZzKnF1-lnsYkRz47b9p1BGPe8h"
-    descargar_audios_canal(canal_url)
+    # Array de URLs a descargar
+    urls = [
+        "https://www.youtube.com/watch?v=3gEbLdQndps&list=PL0SN2nrZzKnHGsnz9w2LgeASmvqAhJEB6&index=1",
+        "https://www.youtube.com/watch?v=KQamYf27nzI&list=PL0SN2nrZzKnHpcRGXqlHmyZiRkQvHR7X8",
+        "https://www.youtube.com/watch?v=naw5FAG6P4U&list=PL0SN2nrZzKnFd2KlkcLaBFriASBmH1Q8u"
+    ]
+
+    # Descargar audios de cada URL
+    for i, url in enumerate(urls, 1):
+        print(f"\n{'='*60}")
+        print(f"Procesando URL {i} de {len(urls)}")
+        print(f"{'='*60}")
+        descargar_audios_canal(url)
